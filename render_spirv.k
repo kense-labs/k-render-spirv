@@ -1,7 +1,7 @@
 namespace render_spirv;
 
 import std;
-import .internal.core;
+import .internal.render_spirv_core;
 
 struct SpirvReflection {
     ok:           bool = false,
@@ -21,7 +21,7 @@ fn spirv_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn build_spirv_fixture(magic: i64, bound: i64, schema: i64, entry_points: i64, vars: i64) -> i64[>..] {
-    return core::build_spirv(magic, bound, schema, entry_points, vars);
+    return render_spirv_core::build_spirv(magic, bound, schema, entry_points, vars);
 }
 
 fn inspect_module(words: const i64[:]) -> SpirvReflection {

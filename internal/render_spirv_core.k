@@ -1,4 +1,4 @@
-namespace core;
+namespace render_spirv_core;
 
 import std;
 
