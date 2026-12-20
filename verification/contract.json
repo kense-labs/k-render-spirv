@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K SPIR-V 二进制词流反射解析器，校验 0x07230203 魔数、ID 上界、schema==0 并遍历指令流统计 OpEntryPoint 与 OpVariable。",
+  "domain": "魔数、schema、bound 与指令词长完整度共 24 组 SPIR-V 反射验证。",
+  "mutant": [
+    "    if words[0] != 119734787 {",
+    "    if words[0] == 0 {"
+  ]
+}
