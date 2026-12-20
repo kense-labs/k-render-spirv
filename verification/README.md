@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `1895210c48283bdb7549c6245eaadf2710806ffd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6b58413cacb0684cba64a3fd652229fd5f6814b9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K SPIR-V 二进制词流反射解析器，校验 0x07230203 魔数、ID 上界、schema==0 并遍历指令流统计 OpEntryPoint 与 OpVariable。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为魔数、schema、bound 与指令词长完整度共 24 组 SPIR-V 反射验证。

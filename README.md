@@ -1,6 +1,6 @@
 # k-render-spirv
 
-K1468 · 着色中间码反射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1468 · 着色中间码反射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K SPIR-V 二进制词流反射解析器，校验 0x07230203 魔数、ID 上界、schema==0 并遍历指令流统计 OpEntryPoint 与 OpVariable。
 
@@ -11,7 +11,7 @@ K1468 · 着色中间码反射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import render_spirv;`：
 
 ```sh
-k add kense-labs/k-render-spirv --version "^0.1.0"
+k add kense-labs/k-render-spirv --version "^0.1.1"
 k lock
 k audit
 ```
