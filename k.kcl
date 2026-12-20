@@ -1,6 +1,6 @@
 package {
     name = "render_spirv"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1468 K 着色中间码反射 (图形与媒体 / 渲染与后端)"
