@@ -2,7 +2,7 @@ namespace render_spirv_core;
 
 import std;
 
-fn build_spirv(magic: i64, bound: i64, schema: i64, entry_points: i64, vars: i64) -> i64[>..] {
+inline fn build_spirv(magic: i64, bound: i64, schema: i64, entry_points: i64, vars: i64) -> i64[>..] {
     var w: i64[>..] = [];
     w.push(magic);
     w.push(66816);

@@ -12,7 +12,7 @@ struct SpirvReflection {
     instructions: i64  = 0,
 }
 
-fn spirv_diagnostic(rc: i64) -> const u8[:] {
+inline fn spirv_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_spirv_magic"; }
     if rc == 2 { return "invalid_spirv_header_fields"; }
@@ -20,11 +20,11 @@ fn spirv_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_spirv_fixture(magic: i64, bound: i64, schema: i64, entry_points: i64, vars: i64) -> i64[>..] {
+inline fn build_spirv_fixture(magic: i64, bound: i64, schema: i64, entry_points: i64, vars: i64) -> i64[>..] {
     return render_spirv_core::build_spirv(magic, bound, schema, entry_points, vars);
 }
 
-fn inspect_module(words: const i64[:]) -> SpirvReflection {
+inline fn inspect_module(words: const i64[:]) -> SpirvReflection {
     if words.len < 5 {
         return SpirvReflection { ok: false, rc: 1, .. };
     }
@@ -40,10 +40,10 @@ fn inspect_module(words: const i64[:]) -> SpirvReflection {
     var eps:   i64 = 0;
     var vars:  i64 = 0;
     var insns: i64 = 0;
-    while pos < words.len {
+    while pos >= 0 && pos < words.len {
         let head = words[pos];
-        let wc = head / 65536;
-        let op = head % 65536;
+        let wc = head >> 16;
+        let op = head & 65535;
         if wc <= 0 || pos + wc > words.len {
             return SpirvReflection { ok: false, rc: 3, .. };
         }
